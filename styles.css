@@ -1,0 +1,155 @@
+/* ===== Kay's Glassroots — styles.css =====
+   Easy tweaks: change the variables below. */
+:root {
+  --brand-red: #e01f35;          /* matches the logo red */
+  --text: #ffffff;
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --sans: "Montserrat", Arial, sans-serif;
+  --slow: 1.4s;                  /* transition speed (Bovet-like slow feel) */
+  --ease: cubic-bezier(.22,.61,.36,1);
+  --logo-size: 78px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: auto; }
+body {
+  font-family: var(--sans); font-weight: 300; color: var(--text);
+  background: var(--brand-red); overflow: hidden; height: 100vh;
+}
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+
+/* ---------- Blurred background layers ---------- */
+.bg {
+  position: fixed; inset: -15%; z-index: -3;
+  background-size: cover; background-position: center;
+  filter: blur(55px) saturate(1.15);
+  transform: scale(1.5);                 /* zoomed out / zoomed in softness */
+  opacity: 0; transition: opacity var(--slow) var(--ease);
+}
+.bg.show { opacity: 1; }
+.bg-tint { position: fixed; inset: 0; z-index: -2; background: rgba(0,0,0,.18); pointer-events: none; }
+
+/* ---------- Sticky top bar ---------- */
+.topbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+  height: 110px; padding: 0 clamp(18px, 4vw, 56px);
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+}
+.nav-btn {
+  font-size: 13px; letter-spacing: .32em; text-transform: uppercase;
+  transition: opacity .4s; justify-self: start;
+}
+#enquiryBtn { justify-self: end; }
+.nav-btn:hover { opacity: .6; }
+.logo { width: var(--logo-size); height: var(--logo-size); display: block; object-fit: contain; }
+
+/* ---------- Pages ---------- */
+#app { height: 100vh; overflow-y: auto; scroll-snap-type: y mandatory; scrollbar-width: none; }
+#app::-webkit-scrollbar { display: none; }
+.screen {
+  min-height: 100vh; scroll-snap-align: start; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; text-align: center;
+  padding: 130px 8vw 70px; position: relative;
+}
+.screen > * { opacity: 0; transform: translateY(40px); transition: opacity var(--slow) var(--ease), transform var(--slow) var(--ease); }
+.screen.active > * { opacity: 1; transform: none; }
+.screen.active > *:nth-child(2) { transition-delay: .15s; }
+.screen.active > *:nth-child(3) { transition-delay: .3s; }
+.screen.active > *:nth-child(4) { transition-delay: .45s; }
+
+.eyebrow { font-size: 12px; letter-spacing: .4em; text-transform: uppercase; margin-bottom: 18px; }
+h1, h2.title {
+  font-family: var(--serif); font-weight: 300; line-height: 1.1;
+  font-size: clamp(38px, 6.4vw, 92px); margin-bottom: 24px;
+}
+.desc { max-width: 560px; font-size: clamp(14px, 1.3vw, 17px); line-height: 1.9; margin-bottom: 34px; }
+.tagline { font-family: var(--serif); font-size: clamp(22px, 3vw, 38px); font-weight: 300; margin-bottom: 40px; }
+
+.btn {
+  font-size: 12px; letter-spacing: .38em; text-transform: uppercase;
+  padding: 14px 6px; border-bottom: 1px solid rgba(255,255,255,.7);
+  transition: letter-spacing .5s var(--ease), opacity .4s;
+}
+.btn:hover { letter-spacing: .52em; opacity: .8; }
+.btn-discover { font-size: 15px; letter-spacing: .5em; }
+
+/* product image (shown only when an image is set) */
+.product-img {
+  width: min(360px, 62vw); aspect-ratio: 4/5; object-fit: cover; margin-bottom: 34px;
+  box-shadow: 0 30px 80px rgba(0,0,0,.35);
+}
+.scroll-hint { position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%); font-size: 10px; letter-spacing: .4em; text-transform: uppercase; opacity: .7; }
+
+/* ---------- About ---------- */
+.about-text { max-width: 720px; font-size: clamp(15px, 1.4vw, 18px); line-height: 2; }
+.about-text p { margin-bottom: 22px; }
+
+/* ---------- Footer ---------- */
+.footer { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; opacity: .85; }
+.footer a { margin: 0 12px; }
+
+/* ---------- Overlays ---------- */
+.overlay {
+  position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; text-align: center;
+  background: rgba(150,10,28,.55); backdrop-filter: blur(40px) saturate(1.2); -webkit-backdrop-filter: blur(40px) saturate(1.2);
+  opacity: 0; visibility: hidden; transition: opacity .9s var(--ease), visibility .9s; overflow-y: auto; padding: 130px 6vw 60px;
+}
+.overlay.open { opacity: 1; visibility: visible; }
+.close { position: absolute; top: 125px; left: clamp(18px, 4vw, 56px); font-size: 13px; letter-spacing: .32em; text-transform: uppercase; z-index: 2; }
+.menu-list li { margin: 10px 0; overflow: hidden; }
+.menu-list a {
+  display: inline-block; font-family: var(--serif); font-weight: 300; font-size: clamp(34px, 6vw, 70px);
+  transform: translateY(100%); transition: transform 1s var(--ease), opacity .4s;
+}
+.overlay.open .menu-list a { transform: none; }
+.menu-list li:nth-child(2) a { transition-delay: .08s; } .menu-list li:nth-child(3) a { transition-delay: .16s; }
+.menu-list li:nth-child(4) a { transition-delay: .24s; } .menu-list li:nth-child(5) a { transition-delay: .32s; }
+.menu-list a:hover { opacity: .55; }
+.menu-secondary { margin-top: 40px; display: flex; gap: 30px; font-size: 12px; letter-spacing: .3em; text-transform: uppercase; }
+
+.panel { max-width: 640px; }
+.panel h2 { font-family: var(--serif); font-weight: 300; font-size: clamp(40px, 6vw, 72px); margin-bottom: 22px; }
+.panel p { line-height: 1.9; margin-bottom: 14px; }
+.mail { display: inline-block; font-family: var(--serif); font-size: clamp(22px, 3.4vw, 36px); border-bottom: 1px solid rgba(255,255,255,.7); margin: 10px 0 20px; word-break: break-all; }
+.contact { font-size: 16px; letter-spacing: .12em; }
+.help { margin-top: 36px; padding-top: 26px; border-top: 1px solid rgba(255,255,255,.35); text-align: left; font-size: 14px; }
+.help h3 { font-weight: 400; letter-spacing: .25em; text-transform: uppercase; font-size: 13px; margin-bottom: 14px; display: flex; align-items: center; gap: 12px; }
+.help-sign { display: inline-flex; width: 26px; height: 26px; border: 1px solid #fff; border-radius: 50%; align-items: center; justify-content: center; font-size: 14px; }
+.help ol { padding-left: 20px; line-height: 1.9; }
+
+@media (max-width: 640px) {
+  :root { --logo-size: 60px; }
+  .topbar { height: 90px; }
+  .nav-btn, .close { font-size: 11px; letter-spacing: .24em; }
+}/* ===== Phone-friendly additions ===== */
+@media (max-width: 640px) {
+  body { height: 100dvh; }
+  #app { height: 100dvh; }
+  .screen { min-height: 100dvh; padding: 120px 7vw 60px; }
+
+  /* bigger text */
+  .desc { font-size: 18px; line-height: 1.8; }
+  .eyebrow { font-size: 13px; }
+  h1, h2.title { font-size: clamp(40px, 11vw, 60px); }
+  .tagline { font-size: 26px; }
+  .about-text { font-size: 18px; line-height: 1.9; }
+  .help { font-size: 16px; }
+  .panel p { font-size: 17px; }
+  .contact { font-size: 18px; }
+
+  /* easier-to-tap buttons */
+  .nav-btn, .close { font-size: 14px; padding: 14px 8px; }
+  .btn { font-size: 14px; padding: 16px 8px; }
+  .btn-discover { font-size: 17px; }
+  .menu-secondary { font-size: 14px; flex-wrap: wrap; justify-content: center; gap: 22px; }
+
+  /* menu overlay: Close sits below the top bar */
+  .close { top: 105px; }
+  .menu-list a { font-size: clamp(34px, 10vw, 52px); }
+
+  /* photos */
+  .product-img { width: 78vw; }
+}

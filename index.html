@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kay's Glassroots — Stained Glass Art</title>
+  <meta name="description" content="Handcrafted stained glass art bringing the majesty of renaissance craft into modern spaces.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Blurred, zoomed-out background (two layers for smooth crossfade) -->
+  <div class="bg" id="bgA"></div>
+  <div class="bg" id="bgB"></div>
+  <div class="bg-tint"></div>
+
+  <!-- Sticky header: Menu (left) · Logo (centre, never changes) · Enquiry (right) -->
+  <header class="topbar">
+    <button class="nav-btn" id="menuBtn" aria-label="Open menu">Menu</button>
+    <a href="#/" class="logo-link" aria-label="Kay's Glassroots home">
+      <img src="logo.jpeg" alt="Kay's Glassroots logo" class="logo">
+    </a>
+    <button class="nav-btn" id="enquiryBtn" aria-label="Open enquiry">Enquiry</button>
+  </header>
+
+  <!-- MENU overlay -->
+  <nav class="overlay" id="menuOverlay" aria-hidden="true">
+    <button class="close" data-close>Close</button>
+    <ul class="menu-list" id="menuList"></ul>
+    <ul class="menu-secondary">
+      <li><a href="#/" data-nav>Home</a></li>
+      <li><a href="#/discover" data-nav>Discover</a></li>
+      <li><a href="#/about" data-nav>About Us</a></li>
+    </ul>
+  </nav>
+
+  <!-- ENQUIRY overlay -->
+  <section class="overlay" id="enquiryOverlay" aria-hidden="true">
+    <button class="close" data-close>Close</button>
+    <div class="panel">
+      <h2>Enquiry</h2>
+      <p>If you would like to enquire about any details or customisations, please write to us at</p>
+      <a class="mail" href="mailto:kaysglassroots@gmail.com">kaysglassroots@gmail.com</a>
+      <p class="contact">Contact : 9972528783</p>
+
+      <div class="help">
+        <h3><span class="help-sign">?</span> Help</h3>
+        <p>If the email link does not open your mail app, don't worry — you can still reach us:</p>
+        <ol>
+          <li>Copy the address <strong>kaysglassroots@gmail.com</strong> and paste it into the "To" field of Gmail, Outlook or any mail app.</li>
+          <li>Mention the product or catalogue (Christmas, Diwali, Birds, Garden Series or Customization), your size/colour preferences and your city.</li>
+          <li>Prefer a call or message? Contact us on <strong>9972528783</strong>.</li>
+          <li>Still no luck? Check your spam folder for our reply, or try again from a different device or browser.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- All pages render inside this container -->
+  <main id="app"></main>
+
+  <script src="script.js"></script>
+</body>
+</html>
